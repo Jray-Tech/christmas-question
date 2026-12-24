@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Christmas question</title>
+<meta name="claude:search" content="A playful Christmas page that asks someone to be your girlfriend. The Yes button grows and the No button runs away with a funny line each time. Snowy night scene with a cottage, a glowing tree and two penguins who get together on Yes. Also known as a will you be my girlfriend page or runaway No button.">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff6ec;--red:#e2304a;--night:#1d2458}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+h1{font:400 clamp(36px,8vw,52px)/1.05 Chewy,"Comic Sans MS",cursive;margin:0;text-wrap:balance}
+button{font:800 19px/1 Nunito,system-ui,sans-serif;border:0;border-radius:99px;min-height:54px;padding:0 32px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #ffd76a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#art,#snow{position:fixed;inset:0;width:100%;height:100%}
+#snow{pointer-events:none;z-index:3}
+#pa,#pb{transition:transform 1.4s cubic-bezier(.4,1.4,.6,1)}
+.yes #pa{transform:translateX(38px)}.yes #pb{transform:translateX(-38px)}
+#heart{opacity:0;transform:translateY(30px) scale(.2);transform-origin:400px 610px;transition:all .8s 1s}
+.yes #heart{opacity:1;transform:none}
+.bulb{animation:tw 1.8s infinite alternate}.bulb:nth-child(even){animation-delay:-.9s}
+@keyframes tw{to{opacity:.35}}
+</style>
+<svg id="art" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Two penguins in the snow beside a Christmas tree and a cosy cottage">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#161b48"/><stop offset="1" stop-color="#6a5aa8"/></linearGradient>
+<linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bccbf3"/></linearGradient>
+<radialGradient id="gl"><stop stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+<g id="peng">
+<ellipse cy="82" rx="52" ry="9" fill="#8d9fd6"/>
+<path d="M-22 78q-14-8-22 2h28zM22 78q14-8 22 2H16z" fill="#ff9d3c"/>
+<path d="M-44 20C-44-48-28-70 0-70S44-48 44 20 28 80 0 80-44 74-44 20z" fill="#262b4d"/>
+<path d="M-30 26C-30-6-34-44-14-44-6-44-4-38 0-38S6-44 14-44C34-44 30-6 30 26S20 72 0 72-30 60-30 26z" fill="#fff"/>
+<circle cx="-13" cy="-26" r="5" fill="#1a1d38"/><circle cx="13" cy="-26" r="5" fill="#1a1d38"/>
+<circle cx="-11" cy="-28" r="1.7" fill="#fff"/><circle cx="15" cy="-28" r="1.7" fill="#fff"/>
+<circle cx="-23" cy="-14" r="6" fill="#ffb3c1"/><circle cx="23" cy="-14" r="6" fill="#ffb3c1"/>
+<path d="M-8-18h16L0-7z" fill="#ff9d3c"/>
+<path d="M-43 6q-18 18-14 40 12-6 18-24zM43 6q18 18 14 40-12-6-18-24z" fill="#262b4d"/>
+</g>
+</defs>
+<rect class="bg" width="800" height="900" fill="url(#sky)"/>
+<g id="moon"><circle cx="640" cy="110" r="46" fill="#fff3cf"/><circle cx="622" cy="100" r="40" fill="#252a60"/></g>
+<g id="stars" fill="#fff"></g>
+<path class="bg" d="M0 640Q160 500 330 610T620 570T800 600V900H0z" fill="#8f8fd0"/>
+<path class="bg" d="M0 690Q200 590 420 670T800 640V900H0z" fill="#b5bfec"/>
+<circle cx="600" cy="640" r="150" fill="url(#gl)"/>
+<g>
+<path d="M530 610h150v100H530z" fill="#8a3b3f"/><path d="M640 610h40v100h-40z" fill="#6c2b36"/>
+<path d="M650 520h24v60h-24z" fill="#6c2b36"/><path d="M646 514h32v12h-32z" fill="#fff"/>
+<path d="M508 618L605 535l97 83q-14 12-26 0-13 12-26 0-13 14-28 0-13 12-28 0-13 14-28 0-12 10-28 0-12 12-28 0z" fill="#fff"/>
+<path d="M548 636h38v34h-38z" fill="#ffd76a"/><path d="M567 636v34M548 653h38" stroke="#6c2b36" stroke-width="4"/>
+<path d="M608 710v-50q16-18 32 0v50z" fill="#3b2140"/><circle cx="624" cy="668" r="8" fill="none" stroke="#5fae6e" stroke-width="5"/>
+</g>
+<circle cx="200" cy="600" r="190" fill="url(#gl)"/>
+<g>
+<path d="M190 690h22v44h-22z" fill="#6b4030"/>
+<path d="M201 430L268 530H240L290 612H254L312 704Q200 730 90 704L148 612H112L162 530H134z" fill="#1f7a5a"/>
+<path d="M201 430L268 530H240L290 612H254L312 704Q260 718 210 717z" fill="#155c49"/>
+<path d="M201 398l9 20 22 2-17 14 6 22-20-12-20 12 6-22-17-14 22-2z" fill="#ffd76a"/>
+<g id="bulbs"></g>
+</g>
+<path class="bg" d="M0 730Q220 670 430 715T800 700V900H0z" fill="url(#sn)"/>
+<g id="pa"><use href="#peng" x="320" y="730"/><path d="M280 726q40 18 80 0v15q-40 18-80 0z" fill="#e2304a"/><path d="M340 738l18 0 6 42h-20z" fill="#b81f38"/></g>
+<g id="pb"><use href="#peng" x="480" y="730"/><path d="M446 678q4-46 48-48 30 6 36 40l-14 2q-6-14-14-14 10 10 12 20z" fill="#e2304a"/><path d="M442 672q38-18 76 0v13q-38-16-76 0z" fill="#fff"/><circle cx="526" cy="674" r="10" fill="#fff"/></g>
+<path id="heart" d="M400 650c-70-46-46-92-18-86 12 2 18 14 18 20 0-6 6-18 18-20 28-6 52 40-18 86z" fill="#ff4d6d"/>
+</svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+main{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:clamp(24px,7vh,70px) 20px 20px}
+main p{margin:0;max-width:34ch}
+#say{min-height:3em;font-weight:800;color:#ffe08a}
+#row{display:flex;gap:18px;align-items:center;justify-content:center;min-height:90px}
+#yes{background:var(--red);color:#fff;box-shadow:0 5px 0 #9c1730;transition:transform .3s}
+#no{background:#fff;color:#262b4d;box-shadow:0 5px 0 #a9b6e2}
+#no.run{position:fixed;z-index:6;left:0;top:0;transition:transform .28s cubic-bezier(.3,1.5,.6,1)}
+.yes #row{display:none}
+</style>
+<main>
+<h1 id="q">Will you be my girlfriend?</h1>
+<p id="sub">Merry Christmas! I only have one thing on my list this year.</p>
+<div id="row"><button id="yes">Yes</button><button id="no">No</button></div>
+<p id="say" aria-live="polite"></p>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Change these lines to your own jokes
+const lines=["Nope, too slow!","Santa saw that. Naughty list.","This button is on its Christmas break.","Nice try. I do cardio.","The penguins are getting nervous.","Error 404: No not found.","Have you tried the red one? Lovely button.","Even the turkey didn't run this fast.","Now you're just chasing me. Flirty.","My lawyer says you have to press Yes.","I can do this until New Year.","Okay, I'm tired. Please just press Yes."];
+$('stars').innerHTML=Array.from({length:60},()=>`<circle cx="${R()*2800-1000}" cy="${R()*480}" r="${.8+R()*1.6}" opacity="${.4+R()*.6}"/>`).join('');
+$('bulbs').innerHTML=[[190,500],[222,515],[165,565],[205,580],[245,592],[140,665],[180,680],[225,672],[268,686],[205,630]].map(([x,y],i)=>`<circle class="bulb" cx="${x}" cy="${y}" r="7" fill="${['#ff4d6d','#ffd76a','#8fd3ff'][i%3]}"/>`).join('');
+let n=0,last=0,px=0,py=0;
+const no=$('no'),yes=$('yes');
+function run(){
+  const t=Date.now();if(t-last<220||document.body.className)return;last=t;
+  const b=no.getBoundingClientRect(),w=b.width,h=b.height;
+  if(!no.classList.contains('run')){
+    // Keep the empty space so Yes doesn't jump sideways
+    const s=document.createElement('span');s.style.cssText=`width:${w}px;flex:none`;no.after(s);
+    document.body.append(no);no.classList.add('run');
+    no.style.transform=`translate(${b.left}px,${b.top}px)`;no.getBoundingClientRect();
+    px=b.left;py=b.top;
+  }
+  const y=yes.getBoundingClientRect(),W=innerWidth-w-32,H=innerHeight-h-40;
+  let x,z,k=0;
+  do{x=16+R()*W;z=16+R()*H}while(k++<60&&(Math.hypot(x-px,z-py)<150||(x<y.right+30&&x+w>y.left-30&&z<y.bottom+30&&z+h>y.top-30)));
+  px=x;py=z;no.style.transform=`translate(${x}px,${z}px)`;
+  $('say').textContent=lines[n%lines.length];n++;
+  yes.style.transform=`scale(${Math.min(1+n*.06,1.5)})`;
+}
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=no.getBoundingClientRect();
+  if(e.clientX>b.left-28&&e.clientX<b.right+28&&e.clientY>b.top-28&&e.clientY<b.bottom+28)run()});
+no.addEventListener('pointerdown',e=>{e.preventDefault();run()});
+no.addEventListener('click',e=>{e.preventDefault();run()});
+yes.addEventListener('click',()=>{
+  document.body.className='yes';no.remove();
+  $('q').textContent='She said yes!';
+  $('sub').textContent='Best Christmas present ever. No returns, no refunds.';
+  $('say').textContent=n?`(You only tried to say no ${n} ${n>1?'times':'time'}.)`:"(You didn't even try the No button. I'm honoured.)";
+  hearts=Array.from({length:calm?0:70},()=>({x:R()*innerWidth,y:innerHeight+R()*500,s:8+R()*16,v:2+R()*3,c:['#ff4d6d','#ffb3c1','#ffd76a'][R()*3|0]}));
+});
+let hearts=[];
+// On wide screens, show the whole scene and stretch the hills to the edges
+const fit=()=>{const w=Math.max(800,900*innerWidth/innerHeight),k=w/800,wide=innerWidth>innerHeight;
+  $('art').setAttribute('viewBox',wide?`${400-w/2} 0 ${w} 900`:'0 0 800 900');
+  $('moon').setAttribute('transform',wide?`translate(${w/2-400})`:'');
+  document.querySelectorAll('.bg').forEach(e=>e.setAttribute('transform',wide?`translate(${400-400*k}) scale(${k} 1)`:''))};
+fit();addEventListener('resize',fit);
+const c=$('snow'),g=c.getContext('2d');
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',()=>{size();if(no.classList.contains('run')){px=Math.max(16,Math.min(px,innerWidth-no.offsetWidth-16));py=Math.max(16,Math.min(py,innerHeight-no.offsetHeight-24));no.style.transform=`translate(${px}px,${py}px)`}});
+const fl=Array.from({length:90},()=>({x:R(),y:R(),r:1+R()*2.6,p:R()*6}));
+function draw(t){
+  g.clearRect(0,0,c.width,c.height);g.fillStyle='rgba(255,255,255,.85)';
+  for(const f of fl){f.y+=f.r*.0006;if(f.y>1.02)f.y=-.02;g.beginPath();g.arc(f.x*c.width+Math.sin(t/1400+f.p)*14,f.y*c.height,f.r,0,7);g.fill()}
+  for(const h of hearts){h.y-=h.v;const s=h.s;g.fillStyle=h.c;g.beginPath();g.moveTo(h.x,h.y+s);g.bezierCurveTo(h.x-s*1.6,h.y,h.x-s*.8,h.y-s,h.x,h.y-s*.3);g.bezierCurveTo(h.x+s*.8,h.y-s,h.x+s*1.6,h.y,h.x,h.y+s);g.fill()}
+  hearts=hearts.filter(h=>h.y>-40);
+  if(!calm)requestAnimationFrame(draw);
+}
+draw(0);
+}
+</script>
+</body>
+</html>
